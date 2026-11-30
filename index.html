@@ -747,11 +747,11 @@
       bookLeaf.classList.add("is-turning");
 
       setTimeout(() => {
-        currentPage = target;
-        bookLeaf.classList.remove("is-turning");
-        updatePage();
-        isTurning = false;
-      }, 420);
+  currentPage = target;
+  bookLeaf.classList.remove("is-turning");
+  isTurning = false;
+  updatePage();
+}, 420);
     }
 
     openBtn.addEventListener("click", () => {
