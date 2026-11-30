@@ -3,11 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coração - I Love You</title>
+  <title>Um Livro Para Você · I Love You</title>
+  
+  <!-- Fontes românticas do Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
   <style>
+    :root {
+      --book-room: #090206;
+      --book-cover: #250812;
+      --book-cover-border: #441122;
+      --book-paper: #140b10;
+      --book-ink: #fce7ec;
+      --book-ink-muted: #d4a5b3;
+      --book-rose: #ff4d6d;
+      --book-rose-glow: rgba(255, 77, 109, 0.35);
+      --book-gold: #f4c274;
+      --book-gold-glow: rgba(244, 194, 116, 0.4);
+      --book-stem: #52b788;
+      --book-line: rgba(255, 120, 150, 0.15);
+      --book-shadow: rgba(0, 0, 0, 0.75);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -15,110 +34,477 @@
     }
 
     body {
-      background: radial-gradient(circle at center, #1b0711 0%, #090206 100%);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
       min-height: 100vh;
+      background: radial-gradient(circle at center, #180510 0%, var(--book-room) 100%);
+      color: var(--book-ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      position: relative;
+      padding: 20px;
+      overflow-x: hidden;
     }
 
-    .container {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
+    .book-room {
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-    }
-
-    canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
+      gap: 22px;
       width: 100%;
-      height: 100%;
-      z-index: 1;
+      max-width: 520px;
     }
 
-    .message-container {
+    .book-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--book-gold);
+    }
+
+    /* Palco 3D do livro */
+    .book-stage {
+      position: relative;
+      width: min(420px, 100%);
+      height: min(580px, 75vh);
+      min-height: 480px;
+      perspective: 1400px;
+    }
+
+    /* Folhas de fundo sob o livro (efeito de borda das páginas) */
+    .book-stage::after {
+      content: "";
       position: absolute;
-      bottom: 12%;
+      inset: 8px -8px -8px 8px;
+      border-radius: 4px 8px 8px 4px;
+      background: repeating-linear-gradient(to bottom, #1a0f15 0 2px, #0e0509 2px 4px);
+      box-shadow: 16px 24px 50px var(--book-shadow);
+      z-index: 0;
+    }
+
+    /* Capa fechada */
+    .book-cover {
+      position: relative;
+      height: 100%;
+      z-index: 2;
+      border-radius: 4px 8px 8px 4px;
+      padding: 24px;
+      background: linear-gradient(135deg, #320d19 0%, var(--book-cover) 100%);
+      color: var(--book-ink);
+      border-left: 14px solid #18040a;
+      box-shadow: inset 3px 0 8px var(--book-shadow), 5px 12px 35px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-frame {
+      height: 100%;
+      border: 1px solid rgba(244, 194, 116, 0.4);
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
       text-align: center;
-      z-index: 2;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1), transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-      padding: 0 20px;
+      position: relative;
     }
 
-    .message-container.visible {
+    .cover-edition, .cover-footer {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--book-gold);
+      text-transform: uppercase;
+    }
+
+    .cover-heart-icon {
+      font-size: 42px;
+      color: var(--book-rose);
+      margin: 28px 0 12px;
+      text-shadow: 0 0 20px var(--book-rose-glow);
+      animation: heartPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .cover-frame h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 60px;
+      color: #fff;
+      text-shadow: 0 0 15px var(--book-rose-glow);
+      margin-bottom: 12px;
+    }
+
+    .cover-frame p {
+      font-size: 18px;
+      color: var(--book-ink-muted);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    .open-book-btn {
+      margin: 28px 0 20px;
+      background: rgba(244, 194, 116, 0.12);
+      border: 1px solid var(--book-gold);
+      color: var(--book-gold);
+      padding: 12px 28px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .open-book-btn:hover {
+      background: var(--book-gold);
+      color: #120308;
+      box-shadow: 0 0 20px var(--book-gold-glow);
+      transform: translateY(-2px);
+    }
+
+    /* Página aberta (folha escura) */
+    .book-leaf {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      background: linear-gradient(160deg, #180e14 0%, var(--book-paper) 100%);
+      color: var(--book-ink);
+      border-radius: 3px 8px 8px 3px;
+      box-shadow: inset 16px 0 30px rgba(0, 0, 0, 0.8), 8px 15px 40px rgba(0, 0, 0, 0.6);
+      transform-origin: left center;
+      padding: 24px 28px 20px 34px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 100, 140, 0.12);
+      animation: pageOpen 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .book-leaf.is-turning {
+      animation: pageTurn 0.45s ease-in both;
+    }
+
+    @keyframes pageOpen {
+      from { transform: rotateY(-80deg); opacity: 0.2; }
+      to { transform: rotateY(0); opacity: 1; }
+    }
+
+    @keyframes pageTurn {
+      to { transform: rotateY(-90deg); opacity: 0.1; }
+    }
+
+    .page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--book-gold);
+      border-bottom: 1px solid var(--book-line);
+      padding-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .page-art {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .page-number {
+      text-align: center;
+      font-size: 12px;
+      color: var(--book-gold);
+      padding-top: 10px;
+      opacity: 0.8;
+      letter-spacing: 2px;
+    }
+
+    /* Canvas da Página 1 (Coração) */
+    #heartCanvas {
+      width: 100%;
+      height: 80%;
+    }
+
+    .dedication-text {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--book-rose);
+      text-align: center;
+      text-shadow: 0 0 15px var(--book-rose-glow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      margin-top: 6px;
+    }
+
+    .dedication-text.visible {
       opacity: 1;
       transform: translateY(0);
-      pointer-events: auto;
     }
 
-    .final-phrase {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-      font-weight: 600;
-      color: #ffccd5;
-      text-shadow: 0 0 20px rgba(255, 75, 110, 0.6), 0 0 40px rgba(255, 75, 110, 0.3);
-      letter-spacing: 0.5px;
-      margin-bottom: 24px;
+    /* SVG da Página 2 (Flor) */
+    .flower-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    .replay-btn {
-      background: rgba(255, 75, 110, 0.15);
-      border: 1px solid rgba(255, 150, 175, 0.4);
+    .flower-svg {
+      width: 100%;
+      height: 78%;
+      max-height: 330px;
+    }
+
+    .dot-petal { fill: var(--book-rose); filter: drop-shadow(0 0 4px var(--book-rose-glow)); }
+    .dot-stem { fill: var(--book-stem); filter: drop-shadow(0 0 3px rgba(82, 183, 136, 0.4)); }
+    .dot-center { fill: var(--book-gold); filter: drop-shadow(0 0 5px var(--book-gold-glow)); }
+
+    /* Página 3 (Carta de amor) */
+    .letter-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding-top: 10px;
+    }
+
+    .letter-container h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 34px;
+      color: var(--book-gold);
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px var(--book-gold-glow);
+    }
+
+    .letter-lines {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      min-height: 0;
+    }
+
+    .letter-lines p {
+      border-bottom: 1px solid var(--book-line);
+      font-size: 12px;
+      font-style: italic;
+      line-height: 1.4;
+      white-space: nowrap;
+      text-align: center;
+      color: var(--book-ink-muted);
+      letter-spacing: 1px;
+    }
+
+    .letter-signature {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 26px;
+      color: var(--book-rose);
+      padding-top: 8px;
+    }
+
+    /* Página 4 (Declaração romântica final) */
+    .final-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .final-header {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: var(--book-gold);
+      margin-bottom: 16px;
+      text-shadow: 0 0 15px var(--book-gold-glow);
+    }
+
+    .final-heart-glow {
+      font-size: 34px;
+      color: var(--book-rose);
+      margin-bottom: 16px;
+      animation: heartPulse 2.5s ease-in-out infinite;
+      text-shadow: 0 0 25px var(--book-rose-glow);
+    }
+
+    .final-body {
+      font-size: 16px;
+      line-height: 1.7;
+      font-style: italic;
       color: #ffe5ec;
-      padding: 10px 24px;
-      border-radius: 9999px;
-      font-size: 0.95rem;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
-      font-family: inherit;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
     }
 
-    .replay-btn:hover {
-      background: rgba(255, 75, 110, 0.35);
-      border-color: rgba(255, 200, 220, 0.8);
-      transform: scale(1.05);
-      box-shadow: 0 0 15px rgba(255, 75, 110, 0.4);
+    .final-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: var(--book-gold);
+    }
+
+    /* Controles do livro */
+    .book-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--book-ink);
+      margin-top: 6px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 194, 116, 0.3);
+      color: var(--book-ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.25s ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(244, 194, 116, 0.2);
+      border-color: var(--book-gold);
+      color: var(--book-gold);
+      transform: scale(1.08);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .ctrl-page-info {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--book-gold);
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .ctrl-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--book-line);
+      margin: 0 4px;
+    }
+
+    .book-footer-note {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--book-ink-muted);
+      opacity: 0.7;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <canvas id="heartCanvas"></canvas>
-    
-    <div class="message-container" id="messageBox">
-      <h1 class="final-phrase" id="phraseText">Você é o amor da minha vida.</h1>
-      <button class="replay-btn" id="replayBtn">Ver de novo</button>
+
+  <div class="book-room">
+    <div class="book-heading">
+      <span>♥</span>
+      <span>Um Livro Feito Para Você</span>
+      <span>♥</span>
     </div>
+
+    <div class="book-stage" id="bookStage">
+      <!-- Capa Fechada -->
+      <div class="book-cover" id="bookCover">
+        <div class="cover-frame">
+          <span class="cover-edition">QUATRO PÁGINAS · UM SÓ AMOR</span>
+          <div class="cover-heart-icon">♥</div>
+          <h1>I love you</h1>
+          <p>Um pedacinho do meu coração em cada página.</p>
+          <button class="open-book-btn" id="openBtn">📖 Abrir o livro</button>
+          <span class="cover-footer">com todo o meu amor</span>
+        </div>
+      </div>
+
+      <!-- Página Aberta -->
+      <article class="book-leaf" id="bookLeaf" style="display: none;">
+        <div class="page-top">
+          <span id="pageTitle">Um coração para você</span>
+          <span>♥</span>
+        </div>
+
+        <div class="page-art" id="pageArt">
+          <!-- O conteúdo da página atual é inserido aqui via JS -->
+        </div>
+
+        <div class="page-number" id="pageNumber">01 / 04</div>
+      </article>
+    </div>
+
+    <!-- Barra de Navegação -->
+    <nav class="book-controls" id="bookControls" style="display: none;">
+      <button class="ctrl-btn" id="prevBtn" title="Página anterior">←</button>
+      <span class="ctrl-page-info" id="ctrlInfo">1 / 4</span>
+      <button class="ctrl-btn" id="nextBtn" title="Próxima página">→</button>
+      <div class="ctrl-divider"></div>
+      <button class="ctrl-btn" id="replayBtn" title="Repetir animação">↻</button>
+      <button class="ctrl-btn" id="closeBtn" title="Fechar livro">✕</button>
+    </nav>
+
+    <p class="book-footer-note" id="footerNote">feito de pequenos gestos e infinitos "I love you"</p>
   </div>
 
   <script>
     const HEART_TEXT = "I love you";
-    const STAGGER_MS = 75; // intervalo entre cada frase aparecendo de cima para baixo
+    const STAGGER_MS = 65;
     const FONT_NAME = '"Cormorant Garamond", Georgia, serif';
 
-    const canvas = document.getElementById("heartCanvas");
-    const ctx = canvas.getContext("2d");
-    const messageBox = document.getElementById("messageBox");
-    const replayBtn = document.getElementById("replayBtn");
+    const PAGES_DATA = [
+      { id: "heart", title: "Um coração para você" },
+      { id: "flower", title: "Uma flor para você" },
+      { id: "letter", title: "Uma carta para você" },
+      { id: "final", title: "Para todo o sempre" }
+    ];
 
-    // Gera os pontos na geometria exata do coração ordenados do topo para a ponta
+    let currentPage = 0;
+    let isBookOpen = false;
+    let isTurning = false;
+    let heartAnimId = null;
+    let flowerInterval = null;
+
+    const bookCover = document.getElementById("bookCover");
+    const bookLeaf = document.getElementById("bookLeaf");
+    const bookControls = document.getElementById("bookControls");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageArt = document.getElementById("pageArt");
+    const pageNumber = document.getElementById("pageNumber");
+    const ctrlInfo = document.getElementById("ctrlInfo");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const replayBtn = document.getElementById("replayBtn");
+    const closeBtn = document.getElementById("closeBtn");
+    const openBtn = document.getElementById("openBtn");
+
+    // Geometria ordenada do coração (varredura de cima para baixo)
     function generateHeartPoints() {
       const outline = Array.from({ length: 720 }, (_, i) => {
         const t = (i / 720) * Math.PI * 2;
@@ -127,9 +513,7 @@
           y: 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t),
         };
       });
-
       const points = [];
-      // Varre de y = 11 (topo) até y = -16 (ponta inferior)
       for (let y = 11; y >= -16; y -= 1.8) {
         const intersections = [];
         outline.forEach((a, i) => {
@@ -137,7 +521,6 @@
           if (!b || (a.y > y) === (b.y > y)) return;
           intersections.push(a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x));
         });
-
         intersections.sort((a, b) => a - b);
         for (let i = 0; i < intersections.length; i += 2) {
           const left = intersections[i];
@@ -152,68 +535,102 @@
       return points;
     }
 
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-
-    let animationFrameId = null;
-    let startTime = null;
-    let isFinished = false;
-
-    function resizeCanvas() {
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Geometria pontilhada da flor
+    function generateFlowerDots() {
+      const dots = [];
+      for (let petal = 0; petal < 8; petal++) {
+        const angle = (petal / 8) * Math.PI * 2;
+        for (let i = 0; i < 30; i++) {
+          const t = (i / 30) * Math.PI * 2;
+          const length = 42 + 34 * Math.cos(t);
+          const width = 19 * Math.sin(t);
+          dots.push({
+            x: 150 + length * Math.cos(angle) - width * Math.sin(angle),
+            y: 115 + length * Math.sin(angle) + width * Math.cos(angle),
+            type: "petal"
+          });
+        }
+      }
+      for (let i = 0; i < 30; i++) {
+        const t = i / 29;
+        dots.push({ x: 150 + 12 * Math.sin(t * Math.PI), y: 138 + t * 190, type: "stem" });
+      }
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 36; i++) {
+          const t = (i / 36) * Math.PI * 2;
+          dots.push({
+            x: 160 + side * (30 - 30 * Math.cos(t)),
+            y: 255 - 25 * (1 - Math.cos(t)) + 12 * Math.sin(t),
+            type: "stem"
+          });
+        }
+      }
+      for (let i = 0; i < 24; i++) {
+        const t = (i / 24) * Math.PI * 2;
+        dots.push({ x: 150 + 17 * Math.cos(t), y: 115 + 17 * Math.sin(t), type: "center" });
+      }
+      return dots;
     }
 
-    function startAnimation() {
-      if (animationFrameId) cancelAnimationFrame(animationFrameId);
-      
-      messageBox.classList.remove("visible");
-      isFinished = false;
-      startTime = performance.now();
+    // Renderizar página 1: Coração com "I love you" de cima para baixo
+    function renderHeartPage() {
+      pageArt.innerHTML = `
+        <canvas id="heartCanvas"></canvas>
+        <p class="dedication-text" id="dedication">Você é o amor da minha vida.</p>
+      `;
 
-      const w = window.innerWidth;
-      const h = window.innerHeight;
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+      const dedication = document.getElementById("dedication");
+
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = rect.width || 320;
+      const h = rect.height || 360;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
       const margin = Math.min(w, h) * 0.08;
-      const scale = Math.min((w - margin * 2) / 32, (h * 0.60 - margin * 2) / 31);
+      const scale = Math.min((w - margin * 2) / 32, (h * 0.70 - margin * 2) / 31);
       const cx = w / 2;
-      const cy = h * 0.38;
+      const cy = h * 0.42;
 
       const rawPoints = generateHeartPoints();
       const particles = rawPoints.map((p, i) => ({
         x: cx + p.x * scale,
         y: cy - p.y * scale,
         delay: i * STAGGER_MS,
-        color: i % 11 === 0 ? "#ffd166" : (i % 3 === 0 ? "#ff4d6d" : "#ff758f")
+        color: i % 11 === 0 ? "#f4c274" : (i % 3 === 0 ? "#ff4d6d" : "#ff758f")
       }));
 
-      const totalDuration = particles[particles.length - 1].delay + 500;
+      const startTime = performance.now();
+      const totalTime = particles[particles.length - 1].delay + 400;
+      let revealed = false;
+
       ctx.font = `${scale * 1.2}px ${FONT_NAME}`;
       const textWidth = ctx.measureText(HEART_TEXT).width;
-      const fontSize = Math.max(10, scale * 1.2 * Math.min(1, (scale * 4.1) / textWidth));
+      const fontSize = Math.max(9, scale * 1.2 * Math.min(1, (scale * 4.1) / textWidth));
 
       function frame(now) {
         const elapsed = now - startTime;
         ctx.clearRect(0, 0, w, h);
 
-        // Brilho de fundo no centro do coração
         const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.45);
-        glow.addColorStop(0, "rgba(255, 77, 109, 0.18)");
+        glow.addColorStop(0, "rgba(255, 77, 109, 0.22)");
         glow.addColorStop(1, "rgba(255, 77, 109, 0)");
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
 
-        // Efeito de pulso quando o coração é finalizado
-        const pulse = elapsed > totalDuration ? 1 + Math.sin((elapsed - totalDuration) / 450) * 0.018 : 1;
-
-        let completedCount = 0;
+        const pulse = elapsed > totalTime ? 1 + Math.sin((elapsed - totalTime) / 450) * 0.02 : 1;
+        let count = 0;
 
         for (const p of particles) {
-          const progress = Math.min(1, Math.max(0, (elapsed - p.delay) / 400));
-          if (progress >= 1) completedCount++;
-          if (progress === 0) continue;
+          const prog = Math.min(1, Math.max(0, (elapsed - p.delay) / 350));
+          if (prog >= 1) count++;
+          if (prog === 0) continue;
 
-          const alpha = easeOutCubic(progress);
+          const alpha = 1 - Math.pow(1 - prog, 3);
           const px = cx + (p.x - cx) * pulse;
           const py = cy + (p.y - cy) * pulse;
 
@@ -225,38 +642,140 @@
           ctx.globalAlpha = alpha;
           ctx.fillStyle = p.color;
           ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = 8;
           ctx.fillText(HEART_TEXT, 0, 0);
           ctx.restore();
         }
 
-        // Quando todas as frases do coração se formarem, revela a mensagem
-        if (completedCount === particles.length && !isFinished) {
-          isFinished = true;
-          setTimeout(() => {
-            messageBox.classList.add("visible");
-          }, 350);
+        if (count === particles.length && !revealed) {
+          revealed = true;
+          setTimeout(() => dedication.classList.add("visible"), 300);
         }
 
-        animationFrameId = requestAnimationFrame(frame);
+        heartAnimId = requestAnimationFrame(frame);
       }
 
-      animationFrameId = requestAnimationFrame(frame);
+      heartAnimId = requestAnimationFrame(frame);
     }
 
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      startAnimation();
+    // Renderizar página 2: Flor pontilhada
+    function renderFlowerPage() {
+      const dots = generateFlowerDots();
+      pageArt.innerHTML = `
+        <div class="flower-container">
+          <svg class="flower-svg" viewBox="0 0 300 350">
+            <g id="flowerDotsGroup"></g>
+          </svg>
+          <p class="dedication-text visible" style="font-size: 26px;">Um amor que floresce a cada dia.</p>
+        </div>
+      `;
+
+      const group = document.getElementById("flowerDotsGroup");
+      let visible = 0;
+
+      flowerInterval = setInterval(() => {
+        visible = Math.min(visible + 4, dots.length);
+        const currentSlice = dots.slice(0, visible);
+        group.innerHTML = currentSlice.map(d => 
+          `<circle cx="${d.x}" cy="${d.y}" r="1.7" class="dot-${d.type}" />`
+        ).join("");
+
+        if (visible >= dots.length) {
+          clearInterval(flowerInterval);
+        }
+      }, 30);
+    }
+
+    // Renderizar página 3: Carta de amor com repetição de "I love you"
+    function renderLetterPage() {
+      const lines = Array.from({ length: 16 }, () => 
+        `<p>${Array.from({ length: 4 }, () => "I love you").join(" · ")}</p>`
+      ).join("");
+
+      pageArt.innerHTML = `
+        <div class="letter-container">
+          <h2>Meu amor,</h2>
+          <div class="letter-lines">
+            ${lines}
+          </div>
+          <div class="letter-signature">
+            I love you <span style="font-size: 20px;">♥</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Renderizar página 4: Declaração romântica final
+    function renderFinalPage() {
+      pageArt.innerHTML = `
+        <div class="final-container">
+          <h2 class="final-header">Para todo o sempre</h2>
+          <div class="final-heart-glow">♥</div>
+          <p class="final-body">
+            Se eu tivesse que escolher de novo, escolheria você em todas as vidas, em qualquer universo e sem hesitar um segundo.<br><br>
+            Você é a minha paz, a minha certeza e o meu lar mais seguro.<br>
+            Amar você é a parte mais linda de quem eu sou.
+          </p>
+          <div class="final-sign">Com todo o meu amor ❤️</div>
+        </div>
+      `;
+    }
+
+    function updatePage() {
+      if (heartAnimId) cancelAnimationFrame(heartAnimId);
+      if (flowerInterval) clearInterval(flowerInterval);
+
+      const data = PAGES_DATA[currentPage];
+      pageTitle.textContent = data.title;
+      pageNumber.textContent = `0${currentPage + 1} / 0${PAGES_DATA.length}`;
+      ctrlInfo.textContent = `${currentPage + 1} / ${PAGES_DATA.length}`;
+
+      prevBtn.disabled = currentPage === 0 || isTurning;
+      nextBtn.disabled = currentPage === PAGES_DATA.length - 1 || isTurning;
+
+      if (data.id === "heart") renderHeartPage();
+      else if (data.id === "flower") renderFlowerPage();
+      else if (data.id === "letter") renderLetterPage();
+      else if (data.id === "final") renderFinalPage();
+    }
+
+    function turnPage(dir) {
+      if (isTurning) return;
+      const target = currentPage + dir;
+      if (target < 0 || target >= PAGES_DATA.length) return;
+
+      isTurning = true;
+      bookLeaf.classList.add("is-turning");
+
+      setTimeout(() => {
+        currentPage = target;
+        bookLeaf.classList.remove("is-turning");
+        updatePage();
+        isTurning = false;
+      }, 420);
+    }
+
+    openBtn.addEventListener("click", () => {
+      isBookOpen = true;
+      currentPage = 0;
+      bookCover.style.display = "none";
+      bookLeaf.style.display = "flex";
+      bookControls.style.display = "flex";
+      updatePage();
     });
 
-    replayBtn.addEventListener("click", () => {
-      startAnimation();
+    closeBtn.addEventListener("click", () => {
+      isBookOpen = false;
+      if (heartAnimId) cancelAnimationFrame(heartAnimId);
+      if (flowerInterval) clearInterval(flowerInterval);
+      bookLeaf.style.display = "none";
+      bookControls.style.display = "none";
+      bookCover.style.display = "flex";
     });
 
-    document.fonts.ready.then(() => {
-      resizeCanvas();
-      startAnimation();
-    });
+    prevBtn.addEventListener("click", () => turnPage(-1));
+    nextBtn.addEventListener("click", () => turnPage(1));
+    replayBtn.addEventListener("click", () => updatePage());
   </script>
 </body>
 </html>
