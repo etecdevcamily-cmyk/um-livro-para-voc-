@@ -583,10 +583,9 @@
       const ctx = canvas.getContext("2d");
       const dedication = document.getElementById("dedication");
 
-      const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const w = rect.width || 320;
-      const h = rect.height || 360;
+      const w = canvas.clientWidth || 320;
+      const h = canvas.clientHeight || 360;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
